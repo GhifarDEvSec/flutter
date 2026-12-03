@@ -1,31 +1,27 @@
-Tugas Pemrograman Mobile - Flutter
+# Tugas Pemrograman Mobile - Flutter
 
-Repositori ini berisi proyek tugas Pertemuan 12 mengenai pembelajaran dasar pengembangan aplikasi mobile menggunakan framework Flutter dengan studi kasus halaman detail tempat wisata Farm House Lembang (wisatabandung).
+Repositori ini berisi proyek pembelajaran dasar pengembangan aplikasi mobile menggunakan framework Flutter dengan studi kasus tampilan halaman detail tempat wisata **Farm House Lembang** (`wisatabandung`).
 
-Deskripsi Proyek dan Materi
+## Ringkasan Materi
 
-1. Pengenalan Flutter dan Dart
+### 1. Pengenalan Flutter & Bahasa Dart
+* **Flutter SDK:** Framework *open-source* dari Google untuk membangun aplikasi multi-platform (Android, iOS, Web, dan Desktop) menggunakan satu basis kode (*single codebase*) yang dikompilasi secara native.
+* **Bahasa Pemrograman Dart:** Bahasa berorientasi objek dengan tipe data statis (*statically typed*) yang digunakan untuk menulis kode aplikasi Flutter.
+* **Konsep Widget:** Seluruh komponen antarmuka pengguna pada Flutter tersusun dari widget:
+  * `StatelessWidget`: Widget yang nilainya bersifat statis (*immutable*) dan tidak berubah selama aplikasi berjalan.
+  * `StatefulWidget`: Widget yang nilainya bersifat dinamis dan dapat diperbarui secara *real-time* melalui fungsi `setState()`.
 
-Flutter SDK: Framework open-source buatan Google untuk membangun aplikasi multi-platform (Android, iOS, Web, Desktop) dari satu basis kode (single codebase) yang dikompilasi secara native menggunakan mesin grafis Skia-2D.
+### 2. Implementasi Layout & Widget (Farm House Lembang)
+Pada proyek ini diterapkan penyusunan tata letak dan pengelolaan aset gambar untuk menampilkan informasi detail wisata:
+* **Kerangka Halaman:** Menggunakan `Scaffold` sebagai struktur dasar Material Design, `SafeArea` agar konten tidak tertutup *status bar*, dan `SingleChildScrollView` agar halaman dapat digulir secara vertikal tanpa mengalami *overflow*.
+* **Tata Letak (Layouting):** Menggunakan `Column` untuk menyusun elemen secara vertikal (gambar utama, judul tempat wisata, baris informasi, deskripsi, dan galeri foto), serta `Row` dengan `MainAxisAlignment.spaceEvenly` untuk mensejajarkan informasi hari buka, jam operasional, dan harga tiket secara horizontal.
+* **Styling & Jarak:** Menggunakan `Container` dan `SizedBox` untuk mengatur *margin*, *padding*, serta jarak antar komponen.
+* **Pengelolaan Aset & Galeri:** Menampilkan gambar lokal menggunakan `Image.asset` setelah mendaftarkan folder `images/` pada file `pubspec.yaml`, serta membuat galeri foto yang dapat digeser ke samping menggunakan `ListView(scrollDirection: Axis.horizontal)` yang dibungkus `ClipRRect` untuk membuat sudut gambar melengkung.
+* **Pemisahan File:** Memisahkan kode tampilan `DetailScreen` dari `main.dart` ke dalam file `detail_screen.dart` agar struktur kode lebih modular dan mudah dibaca.
 
-Bahasa Pemrograman Dart: Bahasa pemrograman berorientasi objek dengan tipe data statis yang digunakan untuk menulis kode aplikasi Flutter.
+## Struktur Proyek
 
-Konsep Dasar Widget: Seluruh antarmuka di Flutter dibangun menggunakan widget, yang terbagi menjadi StatelessWidget (tampilan statis dengan nilai state tetap) dan StatefulWidget (tampilan dinamis yang state-nya dapat berubah melalui fungsi setState).
-
-2. Implementasi Layout dan Widget (Farm House Lembang)
-
-Pada aplikasi ini diimplementasikan pembuatan tampilan halaman detail tempat wisata menggunakan komponen layout dan pengelolaan aset berikut:
-
-Struktur Halaman: Menggunakan Scaffold sebagai kerangka dasar Material Design, SafeArea agar tampilan aman dari area status bar perangkat, serta SingleChildScrollView agar halaman dapat digulir secara vertikal dan mencegah error overflow.
-
-Tata Letak (Layouting): Menggunakan Column untuk menyusun elemen secara vertikal (gambar utama, judul, baris informasi, deskripsi, dan galeri), Row dengan MainAxisAlignment.spaceEvenly untuk mensejajarkan informasi hari buka, jam operasional, dan harga tiket secara horizontal, serta Container dan SizedBox untuk mengatur margin, padding, dan jarak antar elemen.
-
-Pengelolaan Aset dan Galeri: Menampilkan gambar utama dari penyimpanan lokal menggunakan Image.asset setelah mendaftarkan direktori images/ di dalam pubspec.yaml, serta membuat galeri foto horizontal menggunakan ListView(scrollDirection: Axis.horizontal) yang dibungkus widget ClipRRect untuk menghasilkan sudut melengkung (rounded corners).
-
-Pemisahan Kode: Memisahkan kelas tampilan DetailScreen dari main.dart ke dalam file tersendiri (detail_screen.dart) agar struktur proyek lebih rapi dan terorganisir.
-
-Struktur Proyek
-
+```text
 wisatabandung/
 ├── images/
 │   ├── farm-house.jpg
@@ -37,22 +33,20 @@ wisatabandung/
 │   └── main.dart
 ├── pubspec.yaml
 └── README.md
+```
 
+## Cara Menjalankan Proyek
 
-Cara Menjalankan Proyek
-
-Pastikan Flutter SDK sudah terinstal dan terdaftar pada Environment Variables (PATH).
-
-Clone repositori ini:
-
-git clone https://github.com/GhifarDEvSec/flutter.git
-
-
-Masuk ke direktori proyek dan unduh dependensi:
-
-flutter pub get
-
-
-Jalankan aplikasi pada emulator atau perangkat fisik:
-
-flutter run
+1. Pastikan Flutter SDK sudah terinstal dan terdaftar di Environment Variables (`PATH`).
+2. Clone repositori ini ke komputer lokal:
+   ```bash
+   git clone [https://github.com/GhifarDEvSec/flutter.git](https://github.com/GhifarDEvSec/flutter.git)
+   ```
+3. Masuk ke direktori proyek dan unduh dependensi:
+   ```bash
+   flutter pub get
+   ```
+4. Jalankan aplikasi pada emulator atau perangkat fisik:
+   ```bash
+   flutter run
+   ```
